@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario Accesibilidad</title>
+<style>
+  /* --- Estilo general --- */
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    line-height: 2;
+    padding: 0;
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .formularioRegistro
+  {
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 0 20px 0;
+    margin: 0;
+    background: linear-gradient(135deg, #0e2f44, #1a5276);
+  }
+
+  #titulo-registro
+  {
+    font-size: 2.3em;
+  }
+
+  header ul li
+  {
+    font-size: 1em;
+  }
+
+  kbd
+  {
+    background-color: #000000;
+    color: #ffffff;
+    border-radius: 3px;
+    padding: 2px 5px;
+    font-size: 1em;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+  }
+
+  .descripcion-general 
+  {
+    max-width: 800px; 
+    margin: 0 auto; 
+    font-size: 0.95rem; 
+    line-height: 1.7; 
+    color: #ffffff;
+  }
+
+  .instrucciones {
+    background-color: #e8fdff;
+    border: 1px solid #4dd0e1;
+    border-radius: 5px;
+    padding: 15px;
+    margin: 20px 0 20px 0;
+  }
+
+  #titulo-instrucciones
+  {
+    padding-left: 20px;
+  }
+
+  main
+  {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  fieldset {
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: #fff;
+  }
+
+  fieldset legend
+  {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #161b78;
+  }
+
+  .fieldset-sexo, .fieldset-servicios {
+    border: 1px dashed #ccc;
+  }
+
+  .fieldset-sexo label, .fieldset-servicios label
+  {
+    display: inline-block;
+    margin-right: 15px;
+    font-weight: normal;
+  }
+
+  .fieldset-sexo legend, .fieldset-servicios legend
+  {
+    font-weight: bold;
+  }
+
+  .titulo-temas
+  {
+    padding-left:25px;
+    margin: 0;
+  }
+
+  .ayuda
+  {
+    font-size: 1em;
+    color: #000;
+    margin-bottom: 10px;
+    background-color: rgb(229, 234, 185);
+    border-radius: 5px;
+    padding: 5px;
+  }
+
+  .grupo-input 
+  {
+    padding: 10px 25px 10px 25px;
+    color: #000000;
+    background-color: #ffffff;
+  }
+
+  .grupo-input option
+  {
+    font-size: 16px;
+    margin: 5px 0;
+  }
+
+  .grupo-input select:hover, .grupo-input textarea:hover, .grupo-input input[type="text"]:hover
+  {
+   border-color: #2e86c1; 
+   background-color: #f0f8ff;
+  }
+
+  label
+  {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+
+  input[type="text"], select, textarea
+  {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  label.obligatorio::after , header .obligatorio
+  {
+    content: " *";
+    color: red;
+  }
+
+  .contenedor-botones 
+  {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+
+  .boton-enviar
+  {
+    background-color: #1a5276;
+    width: 150px;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+  }
+
+  .boton-limpiar
+  {
+    background-color: #ffffff;
+    width: 150px;
+    color: #4a4a4a;
+    padding: 10px 20px;
+    border: 2px solid #a7a5a5;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+  }
+
+  .boton-enviar:hover 
+  {
+    background-color: #0e3a55;
+    color: black;
+    box-shadow: 0 4px 12px rgba(26,82,118,0.35);
+  }
+
+  .boton-limpiar:hover 
+  {
+    background-color: #f4f6f9; 
+    border-color: #4a4a4a; 
+    color: #1c1c1c;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+</style>
+</head>
+<body>
+
+<header class="formularioRegistro" aria-labelledby="titulo-registro">
+  <h1 id="titulo-registro">Formulario de Registro</h1>
+    <p class="descripcion-general">
+      Complete el siguiente formulario para registrar sus datos. Los campos
+      marcados con <span class="obligatorio" aria-hidden="true">*</span> son
+      <strong>obligatorios</strong>. Puede navegar entre los campos usando la tecla
+      <kbd>Tab</kbd> para avanzar y <kbd>Shift + Tab</kbd> para retroceder.
+  </p>
+</header>
+
+<main>
+ <div class="instrucciones" aria-labelledby="titulo-instrucciones">
+    <h2 id="titulo-instrucciones">Instrucciones de uso del formulario</h2>
+      <ul>
+        <li>Use <kbd>Tab</kbd> para moverse al siguiente campo y <kbd>Shift+Tab</kbd> para volver al anterior.</li>
+        <li>Los campos obligatorios están marcados con un asterisco (<span class="obligatorio" aria-hidden="true">*</span>) y un borde rojo a la izquierda.</li>
+        <li>Las listas desplegables se abren con <kbd>Espacio</kbd> o <kbd>Enter</kbd> y se navegan con las flechas <kbd class="arrow">⬆</kbd> <kbd class="arrow">⬇</kbd>.</li>
+        <li>Las casillas de verificación se marcan y desmarcan con <kbd>Espacio</kbd>.</li>
+        <li>Los botones de radio se navegan con las flechas <kbd class="arrow">⬆</kbd> <kbd class="arrow">⬇</kbd> <kbd class="arrow">⬅</kbd> <kbd class="arrow">⮕</kbd>.</li>
+      </ul>
+ </div>
+  <form action="#" method="post">
+    <!-- DATOS PERSONALES -->
+    <fieldset>
+      <legend>👤 Sección 1 de 3 — Datos personales</legend>
+
+      <div class="grupo-input">
+        <label for="nombre" class="obligatorio">Nombre</label>
+        <div class="ayuda">Introduce tu nombre completo.</div>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej: Maria" required>
+      </div>
+
+      <div class="grupo-input">
+        <label for="apellido1" class="obligatorio">Primer Apellido</label>
+        <div class="ayuda">Escribe tu primer apellido.</div>
+        <input type="text" id="apellido1" name="apellido1" placeholder="Ej: Gomez" required>
+      </div>
+    
+      <div class="grupo-input">
+        <label for="apellido2">Segundo Apellido</label>
+        <div class="ayuda">Introduce tu segundo apellido si lo tienes.</div>
+        <input type="text" id="apellido2" name="apellido2" placeholder="Ej: Ramirez" required>
+      </div>
+    
+      <fieldset class="fieldset-sexo">
+          <legend class="obligatorio">Sexo</legend>
+          <div class="ayuda">Selecciona tu sexo con ratón o teclado.</div>
+
+          <input type="radio" id="hombre" name="sexo" value="hombre" required>
+          <label for="hombre">Hombre</label>
+
+          <input type="radio" id="mujer" name="sexo" value="mujer">
+          <label for="mujer">Mujer</label>
+
+          <input type="radio" id="otro" name="sexo" value="otro">
+          <label for="otro">Otro</label>
+      </fieldset>
+
+      <div class="grupo-input">
+        <label for="edad" class="obligatorio">Grupo de edad</label>
+        <div class="ayuda">Selecciona tu rango de edad.</div>
+        <select id="edad" name="edad" required>
+          <option value="">Seleccione</option>
+          <option value="18-25">18-25</option>
+          <option value="26-35">26-35</option>
+          <option value="36-50">36-50</option>
+          <option value="51+">51 o más</option>
+        </select>
+      </div>
+    
+
+      <div class="grupo-input">
+        <label for="pais" class="obligatorio">País de nacimiento</label>
+        <div class="ayuda">Selecciona tu país de nacimiento.</div>
+        <select id="pais" name="pais" required autocomplete="country">
+          <option value="">Seleccione</option>
+          <option value="AR">Argentina</option>
+          <option value="BO">Bolivia</option>
+          <option value="BR">Brasil</option>
+          <option value="CL">Chile</option>
+          <option value="CO">Colombia</option>
+          <option value="CR">Costa Rica</option>
+          <option value="CU">Cuba</option>
+          <option value="DO">República Dominicana</option>
+          <option value="EC">Ecuador</option>
+          <option value="SV">El Salvador</option>
+          <option value="ES">España</option>
+          <option value="US">Estados Unidos</option>
+          <option value="GT">Guatemala</option>
+          <option value="HN">Honduras</option>
+          <option value="MX">México</option>
+          <option value="NI">Nicaragua</option>
+          <option value="PA">Panamá</option>
+          <option value="PY">Paraguay</option>
+          <option value="PE">Perú</option>
+          <option value="UY">Uruguay</option>
+          <option value="VE">Venezuela</option>
+        </select>
+      </div>
+      
+    </fieldset>
+
+    <!-- DATOS BANCARIOS -->
+    <fieldset>
+      <legend>🏦 Sección 2 de 3 — Datos bancarios</legend>
+
+      <div class="grupo-input">
+        <label for="cuenta" class="obligatorio">Número de cuenta</label>
+        <div class="ayuda">Introduce tu número de cuenta bancaria con todos los digitos.</div>
+        <input type="text" id="cuenta" name="cuenta" pattern="[0-9]{10,20}" placeholder="Ej: ES00 0000 0000 00 0000000000" required>
+      </div>
+
+      <div class="grupo-input">
+        <label for="tipoCuenta" class="obligatorio">Tipo de cuenta</label>
+        <div class="ayuda">Seleccione el tipo de cuenta bancaria que posee.</div>
+        <select id="tipoCuenta" name="tipoCuenta" required>
+          <option value="">-- Seleccione tipo de cuenta --</option>
+          <option value="ahorro">Ahorro</option>
+          <option value="corriente">Corriente</option>
+          <option value="nomina">Nómina</option>
+        </select>
+      </div>
+
+      <div class="grupo-input">
+        <label for="tipoSucursal">Tipo de sucursal</label>
+        <div class="ayuda">Indique el tipo de sucursal donde se abrió la cuenta.</div>
+        <select id="tipoSucursal" name="tipoSucursal" required>
+          <option value="">-- Seleccione tipo de institucion --</option>
+          <option value="tradicional">Banco tradicional</option>
+          <option value="digital">Banco digital</option>
+        </select>
+      </div>
+
+      <fieldset class="fieldset-servicios">
+          <legend>Servicios contratados</legend>
+          <div class="ayuda">Marque todos los servicios bancarios que tenga contratados. Puede seleccionar varios. Use <kbd>Espacio</kbd> para marcar o desmarcar cada casilla.</div>
+
+          <input type="checkbox" id="tarjeta" name="servicios" value="tarjeta">
+          <label for="tarjeta">Tarjeta de crédito</label>
+
+          <input type="checkbox" id="seguro" name="servicios" value="seguro">
+          <label for="seguro">Seguro</label>
+
+          <input type="checkbox" id="prestamo" name="servicios" value="prestamo">
+          <label for="prestamo">Préstamo</label>
+
+      </fieldset>
+    </fieldset>
+
+    <!-- OTROS DATOS DE INTERÉS -->
+    <fieldset>
+      <legend>📋 Sección 3 de 3 — Otros datos de interés</legend>
+      <p class="titulo-temas">Seleccione los temas que le interesen y, si lo desea, añada observaciones adicionales. Esta sección es opcional.</p>
+      <div class="grupo-input">
+        <label for="temas">Temas de interés</label>
+        <div class="ayuda">Mantenga pulsada la tecla <kbd>Ctrl</kbd> (o <kbd>Cmd</kbd> en Mac) mientras hace clic para seleccionar varios temas.
+          También puede usar <kbd>Shift + clic</kbd> para seleccionar un rango.</div>
+        <select id="temas" name="temas[]" multiple size="10">
+          <option value="finanzas">Finanzas</option>
+          <option value="inversiones">Inversiones</option>
+          <option value="creditos">Créditos</option>
+          <option value="ahorro">Ahorro</option>
+          <option value="seguros">Seguros</option>
+          <option value="hipotecas">Hipotecas</option>
+          <option value="pensiones">Pensiones y jubilación</option>
+          <option value="criptomonedas">Criptomonedas</option>
+          <option value="bolsa">Bolsa de valores</option>
+          <option value="impuestos">Impuestos y fiscalidad</option>
+          <option value="emprendimiento">Emprendimiento</option>
+          <option value="economia">Economía general</option>
+        </select>
+      </div>
+
+      <div class="grupo-input">
+        <label for="observaciones">Observaciones</label>
+        <textarea id="observaciones" name="observaciones" rows="4" placeholder="Escriba aqui sus observaciones o comentarios adicionales..."></textarea>
+      </div>
+    </fieldset>
+
+    <!-- BOTONES -->
+    <div class="contenedor-botones">
+      <button type="submit" class="boton-enviar">Enviar</button>
+      <button type="reset" class="boton-limpiar">Limpiar</button>
+    </div>
+
+  </form>
+</main>
+
+
+<!--VALIDACION W3C-->
+<footer>
+  <div class="contenedor-botones">
+    <a href="https://jigsaw.w3.org/css-validator/check/referer">
+      <img style="border:0;width:88px;height:31px" src="https://jigsaw.w3.org/css-validator/images/vcss" alt="¡CSS Válido!">
+    </a>
+  </div>
+</footer>
+      
+
+</body>
+</html>
+ 
